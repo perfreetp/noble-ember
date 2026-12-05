@@ -1,0 +1,125 @@
+{
+  "project": "北区 047 号阵地伪装网布置",
+  "issuedAt": "2026-12-06",
+  "coordinateSystem": "独立工程坐标系（X=东, Y=高程, Z=南；单位 m）",
+  "rig": {
+    "orientationAzDeg": 90,
+    "orientationNote": "网面长边方位 90°（东西走向）",
+    "heightM": 2.5,
+    "tiltDeg": 0,
+    "widthM": 11.2,
+    "depthM": 7.6,
+    "drapeM": 0.22
+  },
+  "supports": [
+    {
+      "id": "Z1",
+      "role": "NW",
+      "x": -5.2,
+      "z": -3.6,
+      "groundElevationM": 1.68,
+      "topElevationM": 4.18,
+      "poleLengthM": 2.5,
+      "adjustment": ""
+    },
+    {
+      "id": "Z2",
+      "role": "NE",
+      "x": 5.6,
+      "z": -3.2,
+      "groundElevationM": 2.11,
+      "topElevationM": 4.61,
+      "poleLengthM": 2.5,
+      "adjustment": "由 (5.60,-3.80) 向南平移 0.60m（PH-03 方位复核后消除 SH-07 顶褶）"
+    },
+    {
+      "id": "Z3",
+      "role": "SE",
+      "x": 5.4,
+      "z": 3.8,
+      "groundElevationM": 1.42,
+      "topElevationM": 3.92,
+      "poleLengthM": 2.5,
+      "adjustment": ""
+    },
+    {
+      "id": "Z4",
+      "role": "SW",
+      "x": -5.4,
+      "z": 3.6,
+      "groundElevationM": 1.47,
+      "topElevationM": 3.97,
+      "poleLengthM": 2.5,
+      "adjustment": ""
+    }
+  ],
+  "layers": [
+    {
+      "order": 1,
+      "name": "第 1 层 · 主网",
+      "productId": "NET-WD90",
+      "productName": "GF-Ⅲ 林地型多波段伪装网",
+      "shadeRate": 0.9,
+      "offsetU_m": 0,
+      "offsetV_m": 0,
+      "rotationDeg": 0
+    },
+    {
+      "order": 2,
+      "name": "第 2 层 · 林地加密",
+      "productId": "NET-WD96",
+      "productName": "GF-Ⅳ 林地加密型伪装网",
+      "shadeRate": 0.96,
+      "offsetU_m": 0.9,
+      "offsetV_m": 0.55,
+      "rotationDeg": 2.5
+    },
+    {
+      "order": 3,
+      "name": "第 3 层 · 全谱加密",
+      "productId": "NET-MS94",
+      "productName": "GF-Ⅴ 全谱多光谱加密网",
+      "shadeRate": 0.94,
+      "offsetU_m": -0.7,
+      "offsetV_m": 0.8,
+      "rotationDeg": -3
+    }
+  ],
+  "analysis": {
+    "initialFoldSH07PenetrationM": 0.3409892176357152,
+    "finalFoldCount": 0,
+    "finalMaxPenetrationM": 0,
+    "totalCompactionVolumeM3": 0.0167,
+    "finalStackShadeRate": 0.9998,
+    "residualSeamExposurePct": 1.2,
+    "layerCoverage": [
+      {
+        "layerId": "L1",
+        "stackShade": 0.9,
+        "exposurePct": 16.58
+      },
+      {
+        "layerId": "L2",
+        "stackShade": 0.996,
+        "exposurePct": 3.59
+      },
+      {
+        "layerId": "L3",
+        "stackShade": 1,
+        "exposurePct": 1.39
+      }
+    ]
+  },
+  "photos": [
+    {
+      "id": "PH-03",
+      "azDeg": 18,
+      "station": {
+        "x": 0.8,
+        "z": 8.6,
+        "eyeHeightM": 1.7
+      },
+      "role": "SH-07 褶皱复核关键照片"
+    }
+  ]
+}

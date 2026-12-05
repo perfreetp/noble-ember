@@ -1,0 +1,27 @@
+{
+  "name": "camouflage-net-layout",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "阵地伪装网布置图设计与现地植被匹配推演台 — 原生 TypeScript + Web Components + three.js + manifold-3d",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "gen-assets": "esbuild scripts/gen-assets.ts --bundle --platform=node --format=esm --outfile=scripts/.gen-assets.mjs && node scripts/.gen-assets.mjs",
+    "verify": "esbuild scripts/verify-scenario.ts --bundle --platform=node --format=esm --external:manifold-3d --outfile=scripts/.verify.mjs && node scripts/.verify.mjs",
+    "deliverables": "esbuild scripts/gen-deliverables.ts --bundle --platform=node --format=esm --external:manifold-3d --external:playwright-core --outfile=scripts/.deliverables.mjs && node scripts/.deliverables.mjs",
+    "shot": "node scripts/shot.mjs"
+  },
+  "dependencies": {
+    "manifold-3d": "^3.2.1",
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.170.0",
+    "esbuild": "^0.25.0",
+    "playwright-core": "^1.49.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7"
+  }
+}
