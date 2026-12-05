@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  示例盒型刀线 SVG（标准管式盒 120 x 180 x 60 mm）
+  红色实线 = 刀线 CUT；蓝色虚线 / id 含 crease = 折线 CREASE
+  可直接用本应用「导入刀线 SVG」或「载入示例刀线」验证自动分面与折叠顺序识别。
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 374 324" width="374mm" height="324mm">
+  <title>sample standard tuck carton dieline 120x180x60</title>
+
+  <g id="cut-lines" fill="none" stroke="#d23b2a" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- 粘口襟外轮廓 -->
+    <path id="cut-glue" d="M 14 72 L 0 80 L 0 244 L 14 252"/>
+    <!-- 背面自由外边 -->
+    <path id="cut-back-edge" d="M 374 72 L 374 252"/>
+    <!-- 顶面板左右自由边 -->
+    <path id="cut-top-panel-left" d="M 74 12 L 74 72"/>
+    <path id="cut-top-panel-right" d="M 194 12 L 194 72"/>
+    <!-- 顶部插舌（肩部 + 圆角） -->
+    <path id="cut-top-tongue" d="M 74 12 L 80 12 L 80 5 Q 80 0 85 0 L 183 0 Q 188 0 188 5 L 188 12 L 194 12"/>
+    <!-- 底面板左右自由边 -->
+    <path id="cut-bottom-panel-left" d="M 74 252 L 74 312"/>
+    <path id="cut-bottom-panel-right" d="M 194 252 L 194 312"/>
+    <!-- 底部插舌 -->
+    <path id="cut-bottom-tongue" d="M 74 312 L 80 312 L 80 319 Q 80 324 85 324 L 183 324 Q 188 324 188 319 L 188 312 L 194 312"/>
+    <!-- 顶部防尘襟 -->
+    <path id="cut-dust-top-left" d="M 14 72 L 19 46 L 69 46 L 74 72"/>
+    <path id="cut-dust-top-right" d="M 194 72 L 199 46 L 249 46 L 254 72"/>
+    <path id="cut-dust-top-back" d="M 254 72 L 259 46 L 369 46 L 374 72"/>
+    <!-- 底部防尘襟 -->
+    <path id="cut-dust-bottom-left" d="M 14 252 L 19 278 L 69 278 L 74 252"/>
+    <path id="cut-dust-bottom-right" d="M 194 252 L 199 278 L 249 278 L 254 252"/>
+    <path id="cut-dust-bottom-back" d="M 254 252 L 259 278 L 369 278 L 374 252"/>
+  </g>
+
+  <g id="crease-lines" fill="none" stroke="#1f6feb" stroke-width="0.4" stroke-dasharray="2.4 1.4" stroke-linecap="round">
+    <line id="crease-glue" data-step="3" x1="14" y1="72" x2="14" y2="252"/>
+    <line id="crease-left-front" data-step="1" x1="74" y1="72" x2="74" y2="252"/>
+    <line id="crease-front-right" data-step="1" x1="194" y1="72" x2="194" y2="252"/>
+    <line id="crease-right-back" data-step="2" x1="254" y1="72" x2="254" y2="252"/>
+    <line id="crease-top-front" data-step="5" x1="74" y1="72" x2="194" y2="72"/>
+    <line id="crease-bottom-front" data-step="5" x1="74" y1="252" x2="194" y2="252"/>
+    <line id="crease-top-tongue" data-step="6" x1="80" y1="12" x2="188" y2="12"/>
+    <line id="crease-bottom-tongue" data-step="6" x1="80" y1="312" x2="188" y2="312"/>
+    <line id="crease-dust-top-left" data-step="4" x1="14" y1="72" x2="74" y2="72"/>
+    <line id="crease-dust-top-right" data-step="4" x1="194" y1="72" x2="254" y2="72"/>
+    <line id="crease-dust-top-back" data-step="4" x1="254" y1="72" x2="374" y2="72"/>
+    <line id="crease-dust-bottom-left" data-step="4" x1="14" y1="252" x2="74" y2="252"/>
+    <line id="crease-dust-bottom-right" data-step="4" x1="194" y1="252" x2="254" y2="252"/>
+    <line id="crease-dust-bottom-back" data-step="4" x1="254" y1="252" x2="374" y2="252"/>
+  </g>
+</svg>
