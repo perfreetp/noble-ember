@@ -16,3 +16,8 @@ node_modules/
 __pycache__/
 .venv/
 venv/
+
+# 构建产物与端到端测试下载
+dist/
+e2e/downloads/
+e2e/*.png
