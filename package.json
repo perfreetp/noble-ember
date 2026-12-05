@@ -1,0 +1,23 @@
+{
+  "name": "camp-patrol",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "营区周界巡更打卡 Web 应用（React + Workbox + IndexedDB + Node/SQLite）",
+  "scripts": {
+    "icons": "node scripts/gen-icons.mjs",
+    "setup": "npm install && npm --prefix client install",
+    "build": "node scripts/gen-icons.mjs && npm --prefix client run build",
+    "dev:server": "node server/index.js",
+    "dev:client": "npm --prefix client run dev",
+    "dev": "node scripts/dev.mjs",
+    "start": "node server/index.js",
+    "test:api": "node scripts/e2e-api.mjs",
+    "test:ui": "node scripts/ui-flow.mjs"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "selfsigned": "^2.4.1"
+  }
+}

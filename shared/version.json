@@ -1,0 +1,7 @@
+{
+  "version": "1.0.0",
+  "minClient": "1.0.0",
+  "releasedAt": "2026-12-06T08:00:00+08:00",
+  "cacheSchemaVersion": 1,
+  "note": "客户端构建时注入 APP_VERSION；服务端 /api/version 读取本文件做版本协商"
+}
