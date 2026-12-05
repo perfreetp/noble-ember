@@ -1,0 +1,21 @@
+{
+  "name": "pool-nozzle-layout",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --host",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@babylonjs/core": "8.56.2",
+    "solid-js": "1.9.20"
+  },
+  "devDependencies": {
+    "typescript": "5.7.3",
+    "vite": "6.3.5",
+    "vite-plugin-solid": "2.11.17"
+  }
+}
