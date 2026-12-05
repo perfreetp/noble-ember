@@ -1,0 +1,25 @@
+{
+  "name": "bridge-light-planner",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "桥下夜间灯具点位编辑与照度/眩光实时分析 (TypeScript + Svelte + PlayCanvas)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "check": "svelte-check --tsconfig ./tsconfig.json",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "simcheck": "esbuild scripts/sim-check.ts --bundle --platform=node --format=esm --outfile=scripts/.sim-check.mjs && node scripts/.sim-check.mjs"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^3.1.2",
+    "puppeteer-core": "^23.9.0",
+    "svelte": "^4.2.19",
+    "svelte-check": "^3.8.6",
+    "typescript": "~5.6.3",
+    "vite": "^5.4.11"
+  },
+  "dependencies": {
+    "playcanvas": "^2.24.3"
+  }
+}

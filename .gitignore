@@ -16,3 +16,8 @@ node_modules/
 __pycache__/
 .venv/
 venv/
+dist/
+
+# 临时构建产物与验证输出
+scripts/.*.mjs
+shots/
