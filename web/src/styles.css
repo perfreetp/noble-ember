@@ -1,0 +1,180 @@
+/* 全局样式:布局骨架 + 主题过渡 + 响应式断点
+   断点:手机 <768px;平板 768–1199px;桌面 ≥1200px */
+
+* { box-sizing: border-box; }
+
+html, body, #root { height: 100%; margin: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  background: var(--app-bg, #f5f7fa);
+  color: var(--app-text, #1f2933);
+}
+
+/* 主题切换时颜色连贯过渡,不闪白屏 */
+body, .app-shell, .app-sider, .app-header, .app-main, .app-bottom-nav,
+.panel, .stat-card, .hazard-card, .map-card {
+  transition: background-color 0.3s ease, color 0.3s ease,
+    border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.app-shell { display: flex; min-height: 100vh; background: var(--app-bg); }
+
+/* 侧边导航(平板/桌面) */
+.app-sider {
+  width: 208px;
+  flex: 0 0 208px;
+  background: var(--app-surface);
+  border-right: 1px solid var(--app-border);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+.app-sider .brand {
+  padding: 18px 16px;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--app-accent);
+  border-bottom: 1px solid var(--app-border);
+  line-height: 1.4;
+}
+.app-sider .nav { flex: 1; padding: 8px; }
+.app-sider .nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; margin-bottom: 4px;
+  border-radius: 8px; cursor: pointer;
+  color: var(--app-text-secondary);
+  text-decoration: none; font-size: 14px;
+}
+.app-sider .nav-item:hover { background: var(--app-surface-2); }
+.app-sider .nav-item.active {
+  background: var(--app-accent-soft);
+  color: var(--app-accent);
+  font-weight: 600;
+}
+.app-sider .sider-footer { padding: 12px 16px; border-top: 1px solid var(--app-border); }
+
+/* 主区 */
+.app-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.app-header {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 20px;
+  background: var(--app-surface);
+  border-bottom: 1px solid var(--app-border);
+  position: sticky; top: 0; z-index: 20;
+}
+.app-header .page-title { font-size: 16px; font-weight: 600; flex: 1; min-width: 0; }
+.app-content { padding: 20px; flex: 1; }
+
+/* 底部导航(手机) */
+.app-bottom-nav {
+  display: none;
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+  background: var(--app-surface);
+  border-top: 1px solid var(--app-border);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.app-bottom-nav .items { display: flex; }
+.app-bottom-nav .nav-item {
+  flex: 1; display: flex; flex-direction: column; align-items: center;
+  gap: 2px; padding: 8px 0 6px;
+  color: var(--app-text-secondary);
+  text-decoration: none; font-size: 11px;
+}
+.app-bottom-nav .nav-item.active { color: var(--app-accent); font-weight: 600; }
+
+/* 通用面板 */
+.panel {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: 12px;
+  box-shadow: var(--app-shadow);
+}
+.panel .panel-head {
+  padding: 14px 16px; font-weight: 600;
+  border-bottom: 1px solid var(--app-border);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.panel .panel-body { padding: 16px; }
+
+/* 总览布局:桌面左右分栏 */
+.overview-grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
+@media (min-width: 1200px) {
+  .overview-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .overview-grid .col-right { display: flex; flex-direction: column; gap: 16px; }
+}
+
+.stat-row { display: grid; gap: 12px; grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 768px) { .stat-row { grid-template-columns: repeat(4, 1fr); } }
+.stat-card {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.stat-card .num { font-size: 26px; font-weight: 700; color: var(--app-accent); }
+.stat-card .label { color: var(--app-text-secondary); font-size: 13px; margin-top: 2px; }
+
+/* 简易分布条 */
+.bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 13px; }
+.bar-row .bar-label { width: 56px; flex: 0 0 56px; color: var(--app-text-secondary); }
+.bar-row .bar-track { flex: 1; height: 10px; border-radius: 5px; background: var(--app-surface-2); overflow: hidden; }
+.bar-row .bar-fill { height: 100%; border-radius: 5px; background: var(--app-accent); transition: width 0.4s ease; }
+.bar-row .bar-num { width: 40px; text-align: right; }
+
+/* 地图 */
+.map-wrap { width: 100%; }
+.map-wrap svg { display: block; width: 100%; height: auto; border-radius: 8px; }
+
+/* 隐患卡片(窄屏替代密集表格) */
+.hazard-card {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+}
+.hazard-card .hc-head { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.hazard-card .hc-title { font-weight: 600; font-size: 14px; }
+.hazard-card .hc-meta { color: var(--app-text-secondary); font-size: 12px; margin-top: 6px; line-height: 1.7; }
+.hazard-card .hc-tags { margin-top: 8px; display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* 打卡三态标签 */
+.ck-status { display: inline-flex; align-items: center; gap: 4px; }
+
+/* 冲突对话框字段行 */
+.conflict-field {
+  border: 1px solid var(--app-border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  background: var(--app-surface);
+}
+.conflict-field .cf-name { font-weight: 600; margin-bottom: 8px; }
+.conflict-field .cf-option { display: block; padding: 6px 8px; border-radius: 6px; }
+.conflict-field .cf-option.mine { background: var(--app-accent-soft); }
+
+/* 工具行 */
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
+
+.muted { color: var(--app-text-secondary); }
+
+/* —— 响应式:平板 —— */
+@media (max-width: 1199px) {
+  .app-sider { width: 72px; flex-basis: 72px; }
+  .app-sider .brand { font-size: 12px; padding: 14px 8px; text-align: center; }
+  .app-sider .nav-item { justify-content: center; padding: 12px 0; }
+  .app-sider .nav-item .nav-text { display: none; }
+  .app-sider .sider-footer .footer-text { display: none; }
+}
+
+/* —— 响应式:手机 —— */
+@media (max-width: 767px) {
+  .app-sider { display: none; }
+  .app-bottom-nav { display: block; }
+  .app-content { padding: 12px 12px 76px; }
+  .app-header { padding: 10px 12px; }
+}

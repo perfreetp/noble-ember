@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>保护区巡护事件与隐患记录系统</title>
+    <script>
+      // 在 React 加载前还原主题,避免切换后刷新出现白屏闪烁
+      (function () {
+        var t = 'light';
+        try { t = localStorage.getItem('patrol.theme') || 'light'; } catch (e) {}
+        document.documentElement.dataset.theme = t;
+        var bg = { light: '#f5f7fa', dark: '#10151c', brand: '#eef6f0' }[t] || '#f5f7fa';
+        document.documentElement.style.background = bg;
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
