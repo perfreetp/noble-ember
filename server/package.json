@@ -1,0 +1,15 @@
+{
+  "name": "rehab-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "运动损伤康复打卡系统 - 模拟接口服务（纯 Node + node:sqlite，零第三方依赖）",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/index.js",
+    "seed": "node src/seed.js",
+    "reset": "node src/seed.js --force"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

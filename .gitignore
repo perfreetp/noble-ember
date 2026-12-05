@@ -16,3 +16,11 @@ node_modules/
 __pycache__/
 .venv/
 venv/
+
+# 构建产物与运行期数据
+web/dist/
+server/data/*.sqlite
+server/data/*.sqlite-*
+server/data/*.log
+web/*.log
+web/dev.*.log
