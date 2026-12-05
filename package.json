@@ -1,0 +1,25 @@
+{
+  "name": "yearbook-proofread-system",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "年鉴编辑部版面校样核对系统(Vue3 + Element Plus + Node + SQLite)",
+  "scripts": {
+    "dev:web": "vite",
+    "dev:server": "node --no-warnings server/server.js",
+    "dev": "node scripts/dev.mjs",
+    "build": "vite build",
+    "start": "node --no-warnings server/server.js",
+    "seed": "node --no-warnings server/seed.js"
+  },
+  "dependencies": {
+    "@element-plus/icons-vue": "2.3.1",
+    "element-plus": "2.9.1",
+    "vue": "3.5.13"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "5.2.1",
+    "puppeteer-core": "^23.11.1",
+    "vite": "6.0.7"
+  }
+}

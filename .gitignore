@@ -13,6 +13,11 @@ credentials*.json
 .npmrc
 .pypirc
 node_modules/
+dist/
+server/data/
+*.db
+*.db-wal
+*.db-shm
 __pycache__/
 .venv/
 venv/
